@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>You’ve Got a Message </title>
+
+<!-- Cute handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+
+#questionText span {
+  font-size: 2.8rem;
+}
+
+  #yesPage h1 {
+  font-size: 3.6rem;
+  margin-bottom: 12px;
+}
+
+#yesPage p {
+  font-size: 2.2rem;
+  margin-top: 0;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Patrick Hand', cursive;
+}
+
+body {
+  margin: 0;
+  background: #ffe6ef;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  color: rgba(255,105,135,0.4);
+  animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.container {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  color: #c9184a;
+}
+
+button {
+  padding: 14px 34px;
+  font-size: 1.4rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: #2ecc71;
+  color: white;
+}
+
+#noBtn {
+  background: #e74c3c;
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.popup-content {
+  background: white;
+  padding: 24px;
+  border-radius: 22px;
+  width: 85%;
+  max-width: 320px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY PAGE -->
+<div class="container" id="entry">
+  <h1>You’ve got a message!!!!</h1>
+  <img 
+  src="catty.png"
+  width="180"
+  alt="Cute cat holding a letter"
+  style="margin: 10px auto 8px auto; display: block;"
+>
+
+  <br><br>
+  <button onclick="openMessage()">Open Message 💌</button>
+</div>
+
+<!-- QUESTION PAGE -->
+<div class="container hidden" id="question">
+  <h1 id="questionText">
+  <span>❤️ Shubu ❤️</span><br>
+  Will you be my Valentine? 💖
+</h1>
+  <img id="reactionImg"
+       src="catprop.gif"
+       width="200">
+  <br><br>
+  <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+  <button id="noBtn" onclick="sayNo()">NO 🥺</button>
+</div>
+
+<!-- YES PAGE -->
+<div class="container hidden" id="yesPage">
+  <h1>🎉💕YAYYYY 💕🎉</h1>
+  <p>You are officially my Valentine ❤️</p>
+
+  <!-- Replace with your GIF -->
+  <img src="yes.gif" width="220"><br>
+
+  <img src="happy.gif"  >
+
+  <br><br>
+  <button onclick="openLetter()">💌 Open Letter</button>
+</div>
+
+<!-- LETTER POPUP -->
+<div class="popup hidden" id="letter">
+  <div class="popup-content">
+    <h2>My Love 💖</h2>
+    <p>
+      Soo..<br>
+      You + Me ..<br>
+      Movie + Pizza ..<br>
+      WHEN ? <br><br>
+
+      also… you said YES again..<br>
+      You clearly have a banger taste 😚 <br><br>
+
+      I’m really happy to be yours. <br>
+      I Love You ❤️<br>
+      Happy Valentine’s Day ❤️
+    </p>
+    <button onclick="closeLetter()">Close 💕</button>
+  </div>
+</div>
+
+<!-- ANGRY POPUP -->
+<div class="popup hidden" id="angry">
+  <div class="popup-content">
+    <img src="catno.gif" width="180">
+    <h2>NO is not accepted </h2>
+    <button onclick="closeAngry()">Go Back 😗</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+
+const reactions = [
+  {
+    text: "You meant to press YES, right? 👀",
+    img: "sus.gif"
+  },
+  {
+    text: "Your hand slipped, right? 😭",
+    img: "images.jpg"
+  },
+  {
+    text: "Pleasee 💔",
+    img: "cry.gif"
+  }
+];
+
+function openMessage() {
+  entry.classList.add("hidden");
+  question.classList.remove("hidden");
+}
+
+function sayNo() {
+  noCount++;
+
+  if (noCount > 3) {
+    angry.classList.remove("hidden");
+    return;
+  }
+
+  questionText.innerText = reactions[noCount - 1].text;
+  reactionImg.src = reactions[noCount - 1].img;
+
+  let size = parseFloat(getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size + 8) + "px";
+}
+
+function closeAngry() {
+  angry.classList.add("hidden");
+}
+
+function sayYes() {
+  question.classList.add("hidden");
+  yesPage.classList.remove("hidden");
+}
+
+function openLetter() {
+  letter.classList.remove("hidden");
+}
+
+function closeLetter() {
+  letter.classList.add("hidden");
+}
+
+
+/* Floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
